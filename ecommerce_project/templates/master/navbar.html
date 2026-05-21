@@ -1,0 +1,104 @@
+<style>
+  .glass-navbar {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .glass-navbar .navbar-brand {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  .nav-link {
+    font-weight: 600;
+    color: #4b5563 !important;
+    position: relative;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-link:hover {
+    color: #6366f1 !important;
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background: var(--primary-gradient);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+  
+  .nav-link:hover::after {
+    width: 80%;
+  }
+</style>
+
+<nav class="navbar navbar-expand-lg glass-navbar mb-4 py-3">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fa-solid fa-cart-shopping me-2"></i>E-Commerce</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        {% if request.user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'dashboard' %}"><i class="fa-solid fa-chart-pie me-1"></i> Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'product_list' %}"><i class="fa-solid fa-box-open me-1"></i> Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'category_list' %}"><i class="fa-solid fa-tags me-1"></i> Categories</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'view_cart' %}">
+            <i class="fa-solid fa-cart-shopping me-1"></i> Cart
+          </a>
+        </li>
+        
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-user me-1"></i> {{ request.user.username }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="{% url 'profile_page' %}">Profile</a></li>
+            <li><a class="dropdown-item" href="{% url 'my_orders' %}">My Orders</a></li>
+            {% if request.user.user_type == 'Admin' %}
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-primary" href="{% url 'manage_orders' %}">Manage Orders</a></li>
+            {% endif %}
+          </ul>
+        </li>
+
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 fw-bold" href="{% url 'logout_page' %}">Logout <i class="fa-solid fa-right-from-bracket ms-1"></i></a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'login_page' %}"><i class="fa-solid fa-arrow-right-to-bracket me-1"></i> Login</a>
+        </li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-primary rounded-pill px-4" href="{% url 'registration_page' %}">Get Started</a> 
+        </li>
+        {% endif %}  
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,62 @@
+{% extends "master/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+{% include "master/messages.html" %}
+
+<div class="glass-container">
+  <div class="row align-items-center mb-4">
+    <div class="col-md-8">
+      <h1 class="display-5 fw-bold mb-2">Welcome back, {{request.user.username}}! <span class="fs-3">👋</span></h1>
+      <p class="text-muted fs-5">Here's a quick overview of your e-commerce platform.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+      <span class="badge bg-primary fs-6 py-2 px-3 rounded-pill">{{ request.user.user_type }} Account</span>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-2">
+    <!-- Quick Action 1 -->
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm" style="border-radius: 12px; transition: transform 0.2s;">
+        <div class="card-body p-4 text-center">
+          <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+            <i class="fa-solid fa-box-open fs-3 text-primary"></i>
+          </div>
+          <h4 class="fw-bold">Products</h4>
+          <p class="text-muted small">Manage your inventory and product listings.</p>
+          <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-sm rounded-pill w-100 mt-2">View Products</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Quick Action 2 -->
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm" style="border-radius: 12px; transition: transform 0.2s;">
+        <div class="card-body p-4 text-center">
+          <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+            <i class="fa-solid fa-tags fs-3 text-info"></i>
+          </div>
+          <h4 class="fw-bold">Categories</h4>
+          <p class="text-muted small">Organize your store into easy-to-navigate categories.</p>
+          <a href="{% url 'category_list' %}" class="btn btn-outline-info btn-sm rounded-pill w-100 mt-2">Manage Categories</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Action 3 -->
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm" style="border-radius: 12px; transition: transform 0.2s;">
+        <div class="card-body p-4 text-center">
+          <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+            <i class="fa-solid fa-user-gear fs-3 text-success"></i>
+          </div>
+          <h4 class="fw-bold">Profile</h4>
+          <p class="text-muted small">Update your personal and contact information.</p>
+          <a href="{% url 'profile_page' %}" class="btn btn-outline-success btn-sm rounded-pill w-100 mt-2">Edit Profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

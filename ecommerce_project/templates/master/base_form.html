@@ -1,0 +1,26 @@
+{% extends "master/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="glass-container shadow-lg">
+            <h2 class="text-center fw-bold mb-4" style="color: var(--primary-color);">{{form_title}}</h2>
+            
+            {% include "master/messages.html" %}
+            
+            <form method="POST" enctype="multipart/form-data" class="needs-validation">
+                {% csrf_token %}
+                <div class="form-group mb-4">
+                    {{form_data|crispy}}
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm">
+                        {{form_btn}} <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

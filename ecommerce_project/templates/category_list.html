@@ -1,0 +1,51 @@
+{% extends "master/base.html" %}
+
+{% load crispy_forms_tags %}
+{% block content %}
+{% include "master/messages.html" %}
+
+<div class="glass-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0 fw-bold"><i class="fa-solid fa-tags me-2 text-info"></i>Product Categories</h2>
+        <a href="{% url 'add_category' %}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-plus me-1"></i> Add Category
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white rounded-3 overflow-hidden shadow-sm">
+            <thead class="bg-light">
+                <tr>
+                    <th class="py-3 px-4 border-0">#</th>
+                    <th class="py-3 px-4 border-0">Category Name</th>
+                    <th class="py-3 px-4 border-0 text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in category_data %}
+                <tr>
+                    <td class="py-3 px-4 fw-bold text-muted">{{forloop.counter}}</td>
+                    <td class="py-3 px-4 fw-semibold">{{data.name}}</td>
+                    <td class="py-3 px-4 text-end">
+                        <a href="{% url 'update_category' data.id %}" class="btn btn-outline-warning btn-sm rounded-pill px-3 me-2">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit
+                        </a>
+                        <a href="{% url 'delete_category' data.id %}" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center py-5 text-muted">
+                        <i class="fa-solid fa-folder-open fa-3x mb-3 text-light"></i>
+                        <h5>No Categories Found</h5>
+                        <p class="mb-0">Create your first category to get started.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

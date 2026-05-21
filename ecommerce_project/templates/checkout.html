@@ -1,0 +1,126 @@
+{% extends "master/base.html" %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="glass-container">
+            <h3 class="fw-bold mb-4"><i class="fa-solid fa-truck-fast me-2 text-primary"></i>Shipping & Payment</h3>
+            
+            <form method="POST" action="{% url 'checkout' %}">
+                {% csrf_token %}
+                
+                <h5 class="fw-bold mb-3">1. Delivery Address</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-12">
+                        <label class="form-label">Full Address (Street, House No, etc.)</label>
+                        <input type="text" name="shipping_address" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Division</label>
+                        <select name="division" class="form-select" id="divisionSelect" required>
+                            <option value="">Select Division...</option>
+                            <option value="Dhaka">Dhaka (৳60 Shipping)</option>
+                            <option value="Chattogram">Chattogram (৳120 Shipping)</option>
+                            <option value="Sylhet">Sylhet (৳120 Shipping)</option>
+                            <option value="Rajshahi">Rajshahi (৳120 Shipping)</option>
+                            <option value="Khulna">Khulna (৳120 Shipping)</option>
+                            <option value="Barishal">Barishal (৳120 Shipping)</option>
+                            <option value="Rangpur">Rangpur (৳120 Shipping)</option>
+                            <option value="Mymensingh">Mymensingh (৳120 Shipping)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">City/District</label>
+                        <input type="text" name="city" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Contact Number (BD)</label>
+                        <input type="tel" name="contact_number" class="form-control" placeholder="+8801..." required>
+                    </div>
+                </div>
+
+                <hr class="mb-4">
+                
+                <h5 class="fw-bold mb-3">2. Payment Method</h5>
+                <div class="mb-4">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="payment_method" id="payCOD" value="Cash on Delivery" checked onchange="togglePaymentDetails()">
+                        <label class="form-check-label" for="payCOD">
+                            <i class="fa-solid fa-money-bill-wave text-success me-1"></i> Cash on Delivery
+                        </label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="payment_method" id="payBkash" value="Bkash" onchange="togglePaymentDetails()">
+                        <label class="form-check-label fw-bold" style="color: #e2136e;" for="payBkash">
+                            bKash Payment
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="payment_method" id="payNagad" value="Nagad" onchange="togglePaymentDetails()">
+                        <label class="form-check-label fw-bold" style="color: #f7931e;" for="payNagad">
+                            Nagad Payment
+                        </label>
+                    </div>
+                </div>
+
+                <div id="paymentInstructions" class="alert alert-info d-none mb-4">
+                    <p class="mb-2" id="paymentText">Please send money to our Merchant Number: <strong>01XXXXXXXXX</strong></p>
+                    <label class="form-label fw-bold">Transaction ID (TrxID)</label>
+                    <input type="text" name="transaction_details" id="trxId" class="form-control" placeholder="Enter TrxID">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm mt-3">Place Order</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="glass-container">
+            <h4 class="fw-bold mb-3">Order Summary</h4>
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Subtotal ({{ cart.items.count }} items)</span>
+                <span class="fw-bold">৳<span id="subtotalAmount">{{ cart.total_price }}</span></span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+                <span class="text-muted">Shipping</span>
+                <span class="fw-bold">৳<span id="shippingAmount">0.00</span></span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between mb-3">
+                <span class="fs-5 fw-bold text-primary">Total</span>
+                <span class="fs-5 fw-bold text-primary">৳<span id="totalAmount">{{ cart.total_price }}</span></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePaymentDetails() {
+        const isCOD = document.getElementById('payCOD').checked;
+        const detailsDiv = document.getElementById('paymentInstructions');
+        const trxInput = document.getElementById('trxId');
+        
+        if (isCOD) {
+            detailsDiv.classList.add('d-none');
+            trxInput.removeAttribute('required');
+        } else {
+            detailsDiv.classList.remove('d-none');
+            trxInput.setAttribute('required', 'required');
+            
+            const isBkash = document.getElementById('payBkash').checked;
+            document.getElementById('paymentText').innerHTML = isBkash ? 
+                'Please Make bKash Payment to: <strong>01XXXXXXXXX</strong>' : 
+                'Please Make Nagad Payment to: <strong>01XXXXXXXXX</strong>';
+        }
+    }
+
+    document.getElementById('divisionSelect').addEventListener('change', function() {
+        const isDhaka = this.value === 'Dhaka';
+        const shipping = isDhaka ? 60 : (this.value ? 120 : 0);
+        document.getElementById('shippingAmount').innerText = shipping.toFixed(2);
+        
+        const subtotal = parseFloat(document.getElementById('subtotalAmount').innerText);
+        document.getElementById('totalAmount').innerText = (subtotal + shipping).toFixed(2);
+    });
+</script>
+{% endblock %}

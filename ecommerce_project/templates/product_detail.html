@@ -1,0 +1,51 @@
+{% extends "master/base.html" %}
+
+{% block content %}
+{% include "master/messages.html" %}
+
+<div class="glass-container mt-4">
+    <div class="row align-items-center">
+        <!-- Product Image -->
+        <div class="col-md-6 mb-4 mb-md-0 text-center">
+            {% if product.product_image %}
+            <img src="{{ product.product_image.url }}" alt="{{ product.name }}" class="img-fluid rounded-3 shadow-lg" style="max-height: 400px; object-fit: cover;">
+            {% else %}
+            <div class="bg-light rounded-3 d-flex justify-content-center align-items-center" style="height: 400px;">
+                <i class="fa-solid fa-image fa-5x text-muted"></i>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Product Details -->
+        <div class="col-md-6">
+            <h1 class="fw-bold mb-3">{{ product.name }}</h1>
+            <h3 class="text-primary fw-bold mb-3">৳ {{ product.price }}</h3>
+            
+            <p class="text-muted mb-4">{{ product.description }}</p>
+            
+            <div class="mb-4">
+                <span class="badge bg-info p-2 fs-6 rounded-pill me-2">
+                    <i class="fa-solid fa-tag me-1"></i> {{ product.category.name }}
+                </span>
+                {% if product.stock > 0 %}
+                <span class="badge bg-success p-2 fs-6 rounded-pill">In Stock ({{ product.stock }})</span>
+                {% else %}
+                <span class="badge bg-danger p-2 fs-6 rounded-pill">Out of Stock</span>
+                {% endif %}
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex">
+                <form action="{% url 'add_to_cart' product.id %}" method="POST" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm" {% if product.stock <= 0 %}disabled{% endif %}>
+                        <i class="fa-solid fa-cart-plus me-2"></i> Add to Cart
+                    </button>
+                </form>
+                <a href="{% url 'product_list' %}" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                    <i class="fa-solid fa-arrow-left me-2"></i> Back to Catalog
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
